@@ -1,0 +1,24 @@
+<div class="task-card" [class.completed]="task.completed">
+  <div class="task-info">
+    <button class="check-button" [class.checked]="task.completed"
+      (click)="toggle.emit(task.id)"
+      [attr.aria-label]="task.completed ? 'Mark incomplete' : 'Mark complete'">
+      {{ task.completed ? '✓' : '' }}
+    </button>
+    <div class="task-details">
+      <h3>{{ task.title }}</h3>
+      <div class="task-meta">
+        <span>{{ task.category }}</span>
+        <span class="priority" [class.high]="task.priority === 'High'">
+          {{ task.priority }} Priority
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="task-actions">
+    <span class="status" [class.done]="task.completed">
+      {{ task.completed ? 'Completed' : 'In Progress' }}
+    </span>
+    <button class="delete-button" (click)="remove.emit(task.id)">Delete</button>
+  </div>
+</div>
